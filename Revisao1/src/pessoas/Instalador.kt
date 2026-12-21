@@ -2,7 +2,9 @@ package pessoas
 
 import enumeradores.Habilidade
 import enumeradores.Turno
+import financeiro.Movimentacao
 import java.math.BigDecimal
+import java.time.LocalDate
 
 class Instalador (
     nome : String,
@@ -13,8 +15,4 @@ class Instalador (
     val habilidade : Habilidade
 ) : Pessoa(
     nome, cpf, idade
-) {
-    override fun receberConta(dinheiro : BigDecimal) : BigDecimal{
-        return -dinheiro
-    }//Uma função sobrescrita somente altera seu escopo
-}
+)
