@@ -1,0 +1,3 @@
+enum class Categoria {
+    RACA, ATRIBUTO, CLASSE, TALENTO, PROFICIENCIA
+}
