@@ -28,33 +28,121 @@ fun main() {
     val personagem: Personagem = Personagem()
     var escolha: Int = -1
     var escolhaLista: List<*> = emptyList<Any?>()
-    var alternativas: Map<Int, String>
+    var bonus : Atributo = Atributo()
+    var pontosClasses : Classe = Classe()
+    var extra : String = ""
 
-
-    println(" ---------- RAÇA ---------- ")
+    println("\n\n\n ---------- RAÇA ---------- ")
     escolha = mostarAlternativas(perguntaRaca)
     personagem.raca = Raca.entries[escolha - 1]
 
-    println(" ---------- LOCAL DE ORIGEM ---------- ")
-    escolhaLista = mostarAlternativasLista(perguntas[0])!!
-    val antecedente = escolhaLista.get(2)
+    println("\n\n\n ---------- LOCAL DE ORIGEM ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[0]) ?: return
+    personagem.antecedente = escolhaLista.get(2).toString()
 
-    println(antecedente) // Balduriano
-    //personagem.antecedente
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
 
-    println(" ---------- OCUPAÇÃO ---------- ")
-    //p = perguntas_origem[opcao - 1]
-    //println(p["pergunta"])
+    pontosClasses = escolhaLista.getOrNull(3) as? Classe ?: return
+    personagem.classes += pontosClasses
 
-    println(" ---------- INFÂNCIA ---------- ")
-    perguntas[(1..2).random()]
+    println("\n\n\n ---------- OCUPAÇÃO ---------- ")
+    when(personagem.antecedente){
+        "Fazendeiro"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[0]) ?: return
+        }
+        "Badulriano"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[1]) ?: return
+        }
+        "Acólito"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[2]) ?: return
+        }
+        "Viajante"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[3]) ?: return
+        }
+        "Eremita"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[4]) ?: return
+        }
+        "Órfão"->{
+            escolhaLista = mostarAlternativasLista(perguntas_origem[5]) ?: return
+        }
+    }
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
 
-    println(" ---------- ORDENS E DIVINDADES ---------- ")
-    perguntas[(3..4).random()]
+    extra = escolhaLista.getOrNull(2) as? String ?: return
+    personagem.proficiencias += extra
 
-    println(" ---------- SIGNO ---------- ")
-    perguntas[(5..7).random()]
+    pontosClasses = escolhaLista.getOrNull(3) as? Classe ?: return
+    personagem.classes += pontosClasses
 
-    println(" ---------- AFINIDADE ---------- ")
-    perguntas[(8..10).random()]
+    println("\n\n\n ---------- INFÂNCIA ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(1..2).random()]) ?: return
+
+    extra = escolhaLista.getOrNull(1) as? String ?: return
+    personagem.talentos += extra
+
+    pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
+    personagem.classes += pontosClasses
+
+    println("\n\n\n ---------- ORDENS ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(3..4).random()]) ?: return
+    println("onde quebrou?")
+    extra = escolhaLista.getOrNull(1) as? String ?: return
+    personagem.talentos += extra
+    println("onde quebrou?")
+    pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
+    personagem.classes += pontosClasses
+    println("onde quebrou?")
+    println("\n\n\n ---------- SIGNO ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(5..7).random()]) ?: return
+
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
+
+    pontosClasses = escolhaLista.getOrNull(3) as? Classe ?: return
+    personagem.classes += pontosClasses
+
+    extra = escolhaLista.getOrNull(2) as? String ?: return
+    personagem.proficiencias += extra
+
+    println("\n\n\n ---------- AFINIDADE ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(8..10).random()]) ?: return
+
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
+
+    pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
+    personagem.classes += pontosClasses
+
+    println("\n\n\n ---------- ASPIRAÇÕES ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(11..13).random()]) ?: return
+
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
+
+    pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
+    personagem.classes += pontosClasses
+
+    println("\n\n\n ---------- COMPORTAMENTOS ---------- ")
+    escolhaLista = mostarAlternativasLista(perguntas[(14..16).random()]) ?: return
+
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
+
+    pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
+    personagem.classes += pontosClasses
+
+    println("Ficha concluída!")
+    println(personagem.toString())
+
+    val classesEscolhidas = personagem.classes.definirClasses()
+
+    if (classesEscolhidas.size == 1) {
+        println("Classe: ${classesEscolhidas[0]}")
+    } else if (classesEscolhidas.size == 2) {
+        println("Multiclasse: ${classesEscolhidas.joinToString(" e ")}")
+    } else {
+        println("Nenhuma classe definida.")
+    }
 }
