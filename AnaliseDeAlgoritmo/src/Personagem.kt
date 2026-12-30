@@ -2,12 +2,22 @@ data class Personagem(
     val id: String? = null,
     var jogadorId: String = "",
     var nomePersonagem: String = "",
-    var raca: Raca = Raca.HUMANO,
+    var raca: String = "",
+    var caracteristicaRacial : CaracteristicaRacial = CaracteristicaRacial(),
     var classes: Classe = Classe(),
     var atributos: Atributo = Atributo(),
     var proficiencias: List<String> = emptyList(),
     var antecedente: String = "",
     var talentos: List<String> = emptyList()
+)
+
+data class CaracteristicaRacial(
+    var visaoEscuro : Boolean = false,
+    var deslocamento : Double = 9.0,
+    var idiomas : List<String> = emptyList(),
+    var talento_1 : String = "",
+    var talento_2 : String = "",
+    var talento_3 : String = "",
 )
 
 data class Atributo(
@@ -87,8 +97,4 @@ fun Classe.definirClasses(): List<String> {
         .filterValues { it == maior }
         .keys
         .take(2)
-}
-
-enum class Raca() {
-    HUMANO, ELFO, ORC, TIEFLING, ANAO, DRACONATO
 }

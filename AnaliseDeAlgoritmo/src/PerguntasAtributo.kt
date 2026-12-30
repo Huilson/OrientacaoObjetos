@@ -110,7 +110,6 @@ val p2_b = mapOf(
             "Spellfire Spark",
             Classe(0,-1,-1,3,0,1,3,3,0,-1,0,-1,0)),
         3 to listOf("Meu mestre foi uma besta/monstro ou erudito recluso de um local remoto da Costa da Espada.",
-            Atributo(0,0,0, 0, 1, 0),
             "Familiar Friend",
             Classe(-2,2,-1,-2,0,1,-1,-1,1,0,2,3,-2)),
         4 to listOf("Pertencia a uma ordem caçadora de monstros sediada em Elturel.",

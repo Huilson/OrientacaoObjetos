@@ -1,13 +1,3 @@
-fun mostarAlternativas(p : Map<String, Any>): Int {
-    println(p["pergunta"])
-    val alternativas = p["alternativa"] as Map<Int, String>
-    for ((a, b) in alternativas) {
-        println("$a - $b")
-    }
-    println("Escolha uma opção: ")
-    return readln().toInt()
-}
-
 fun mostarAlternativasLista(p: Map<String, Any>): List<*>? {
     println(p["pergunta"])
     val alternativas = p["alternativa"] as? Map<*, *> ?: return null
@@ -26,15 +16,27 @@ fun mostarAlternativasLista(p: Map<String, Any>): List<*>? {
 
 fun main() {
     val personagem: Personagem = Personagem()
-    var escolha: Int = -1
     var escolhaLista: List<*> = emptyList<Any?>()
     var bonus : Atributo = Atributo()
     var pontosClasses : Classe = Classe()
     var extra : String = ""
+    var caracteristicaRacial : CaracteristicaRacial = CaracteristicaRacial()
 
     println("\n\n\n ---------- RAÇA ---------- ")
-    escolha = mostarAlternativas(perguntaRaca)
-    personagem.raca = Raca.entries[escolha - 1]
+    escolhaLista = mostarAlternativasLista(perguntaRaca) ?: return
+    personagem.raca = escolhaLista.get(0).toString()
+
+    bonus = escolhaLista.getOrNull(1) as? Atributo ?: return
+    personagem.atributos += bonus
+
+    extra = escolhaLista.getOrNull(2) as? String ?: return
+    personagem.proficiencias += extra
+
+    extra = escolhaLista.getOrNull(3) as? String ?: return
+    personagem.proficiencias += extra //Proficiência em Armas
+
+    caracteristicaRacial = escolhaLista.getOrNull(4) as? CaracteristicaRacial ?: return
+    personagem.caracteristicaRacial = caracteristicaRacial
 
     println("\n\n\n ---------- LOCAL DE ORIGEM ---------- ")
     escolhaLista = mostarAlternativasLista(perguntas[0]) ?: return
@@ -51,7 +53,7 @@ fun main() {
         "Fazendeiro"->{
             escolhaLista = mostarAlternativasLista(perguntas_origem[0]) ?: return
         }
-        "Badulriano"->{
+        "Balduriano"->{
             escolhaLista = mostarAlternativasLista(perguntas_origem[1]) ?: return
         }
         "Acólito"->{
@@ -87,13 +89,13 @@ fun main() {
 
     println("\n\n\n ---------- ORDENS ---------- ")
     escolhaLista = mostarAlternativasLista(perguntas[(3..4).random()]) ?: return
-    println("onde quebrou?")
+
     extra = escolhaLista.getOrNull(1) as? String ?: return
     personagem.talentos += extra
-    println("onde quebrou?")
+
     pontosClasses = escolhaLista.getOrNull(2) as? Classe ?: return
     personagem.classes += pontosClasses
-    println("onde quebrou?")
+
     println("\n\n\n ---------- SIGNO ---------- ")
     escolhaLista = mostarAlternativasLista(perguntas[(5..7).random()]) ?: return
 
